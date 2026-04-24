@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>数据可视化</title>
+    <style>
+        body { font-family: Arial; margin: 40px; text-align: center; }
+        img { max-width: 90%; margin: 20px 0; border: 1px solid #ddd; border-radius: 8px; }
+        .nav { margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <h1>📊 电影数据分析</h1>
+    <div class="nav"><a href="/">← 返回首页</a></div>
+    <h2>评分分布</h2>
+    <img src="{{ url_for('static', filename='rating_distribution.png') }}" alt="评分分布图">
+    <h2>类型偏好</h2>
+    <img src="{{ url_for('static', filename='genre_preference.png') }}" alt="类型分布图">
+</body>
+</html>

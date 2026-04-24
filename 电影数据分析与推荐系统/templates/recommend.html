@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>推荐结果</title>
+    <style>
+        body { font-family: Arial; margin: 40px; }
+        .rec-item { background: #f9f9f9; margin: 10px 0; padding: 15px; border-radius: 8px; border-left: 5px solid #e67e22; }
+        .score { color: #e67e22; font-weight: bold; }
+        .back { margin-top: 20px; display: inline-block; }
+    </style>
+</head>
+<body>
+    <h1>🎯 给用户 {{ user_id }} 的推荐</h1>
+    {% if recommendations %}
+        {% for movie, score in recommendations %}
+        <div class="rec-item">
+            <strong>{{ movie.title }}</strong> ({{ movie.year }})<br>
+            类型: {{ movie.genres }}<br>
+            评分: {{ movie.rating }}<br>
+            导演: {{ movie.director }}<br>
+            预测兴趣分: <span class="score">{{ "%.2f"|format(score) }}</span>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>暂无推荐结果，请稍后再试。</p>
+    {% endif %}
+    <a class="back" href="/recommend">← 返回重新输入</a> | <a href="/">首页</a>
+</body>
+</html>
